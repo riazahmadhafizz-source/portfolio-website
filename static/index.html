@@ -706,6 +706,18 @@
             </ul>
           </article>
 
+          <article class="project glass lit" data-cat="agents leads" data-id="hansen">
+            <div class="project-top"><span class="tag">AI SaaS product</span><span class="badge live">Live</span></div>
+            <h3>Hansen AI: Webchat Receptionist</h3>
+            <p>My own multi-tenant SaaS for clinics and service businesses. A chat widget answers website visitors 24/7 from each business's knowledge base, captures leads, books appointments into Google Calendar and hands the chat to a human when needed.</p>
+            <ul class="flow" aria-label="How it works"><li>Visitor asks</li><li>Knowledge base</li><li>AI reply</li><li>Lead or booking</li><li>Team alert</li></ul>
+            <p class="stack"><b>Stack:</b> Next.js, TypeScript, Supabase (Postgres), Gemini / Claude, Google Calendar, Resend, Creem</p>
+            <div class="actions">
+              <button class="btn btn-primary" type="button" data-open="hansen">How it works</button>
+              <a class="btn btn-glass" href="https://app.riazahmadhafizz.com" target="_blank" rel="noopener">Visit Hansen AI</a>
+            </div>
+          </article>
+
           <article class="project glass lit" data-cat="leads agents" data-id="leads">
             <div class="project-top"><span class="tag">Lead generation</span><span class="badge live">Live demo</span></div>
             <h3>AI Lead Intelligence System</h3>
@@ -938,6 +950,13 @@
         stack: 'Next.js, TypeScript, Prisma, SQLite, Gemini, Google Sheets, Slack',
         live: 'https://ai-agency-operating-system-kappa.vercel.app', code: GH + 'AI-agency-operating-system'
       },
+      hansen: {
+        tag: 'AI SaaS product', title: 'Hansen AI: Webchat Receptionist',
+        problem: 'Clinics and small businesses miss website enquiries after hours, reply too slowly, and lose leads that never get followed up.',
+        steps: ['The business signs up, adds its services, prices and FAQs, and pastes one line of code on its website.', 'A visitor asks a question; the receptionist answers from that business\'s own knowledge base, in the visitor\'s language.', 'Contact details are saved as a lead, and appointments are booked straight into Google Calendar.', 'Staff watch live chats, can take over at any time, and get email, Slack or webhook alerts.', 'Each business has its own private workspace, team roles, analytics and monthly plan billing.'],
+        stack: 'Next.js, TypeScript, Supabase (Postgres with row-level security), Gemini / Claude, Google Calendar API, Resend, Creem, Sentry',
+        live: 'https://app.riazahmadhafizz.com', liveText: 'Visit Hansen AI'
+      },
       leads: {
         tag: 'Lead generation', title: 'AI Lead Intelligence System',
         problem: 'Researching B2B prospects by hand takes hours per lead and the data ends up scattered across tabs and spreadsheets.',
@@ -986,8 +1005,8 @@
       const ol = document.getElementById('detail-steps'); ol.replaceChildren(...p.steps.map(s => { const li = document.createElement('li'); li.textContent = s; return li; }));
       document.getElementById('detail-stack').textContent = 'Stack: ' + p.stack;
       const acts = document.getElementById('detail-links'); acts.replaceChildren();
-      if (p.live) acts.append(linkBtn(p.live, 'Open live demo', true));
-      acts.append(linkBtn(p.code, 'View source code', !p.live));
+      if (p.live) acts.append(linkBtn(p.live, p.liveText || 'Open live demo', true));
+      if (p.code) acts.append(linkBtn(p.code, 'View source code', !p.live));
       dlg.showModal();
     }));
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
